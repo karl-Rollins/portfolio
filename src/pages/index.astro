@@ -1,16 +1,14 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Karl</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Home"
+  description="Portfolio of NGANGSI Karl Alaindo, a Full Stack Developer in Yaoundé."
+>
+  <h1>NGANGSI Karl Alaindo</h1>
+  <p>Full Stack Developer based in Yaoundé, Cameroon.</p>
+  <p>
+    <a href="/projects">See my projects</a>
+  </p>
+</BaseLayout>

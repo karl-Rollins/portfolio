@@ -1,0 +1,46 @@
+:root {
+  --bg: #ffffff;
+  --text: #1a1d23;
+  --muted: #5a6270;
+  --accent: #0b5fff;
+  --border: #e3e6ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --text: #e8eaed;
+    --muted: #a3aab6;
+    --accent: #7aa7ff;
+    --border: #2a2f37;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+}
+
+.container {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
+  padding-block: 3rem;
+}

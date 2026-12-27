@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const hobbies = [
+  { name: "Forex trading", note: "I trade the forex market." },
+  { name: "Chess", note: "I play chess." },
+  { name: "Basketball", note: "I play basketball." },
+];
+---
+
+<BaseLayout title="Hobbies" description="Hobbies of NGANGSI Karl Alaindo.">
+  <h1>Hobbies</h1>
+  <ul class="grid">
+    {hobbies.map(({ name, note }) => (
+      <li>
+        <h2>{name}</h2>
+        <p>{note}</p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+</style>
