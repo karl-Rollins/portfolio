@@ -14,4 +14,17 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const achievements = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/achievements" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      issuer: z.string(),
+      date: z.coerce.date(),
+      link: z.url().optional(),
+      image: image().optional(),
+      pdf: z.string().optional(),
+    }),
+});
+
+export const collections = { projects, achievements };

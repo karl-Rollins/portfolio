@@ -1,5 +1,11 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AchievementCard from "../components/AchievementCard.astro";
+
+const achievements = (await getCollection("achievements")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 ---
 
 <BaseLayout
@@ -7,5 +13,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="Achievements of NGANGSI Karl Alaindo."
 >
   <h1>Achievements</h1>
-  <p>Coming soon.</p>
+  <div class="list">
+    {achievements.map((item) => (
+      <AchievementCard achievement={item} />
+    ))}
+  </div>
 </BaseLayout>
+
+<style>
+  .list {
+    display: grid;
+    gap: 1rem;
+  }
+</style>
