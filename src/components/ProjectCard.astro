@@ -31,7 +31,34 @@ const { Content } = await render(project);
     flex-direction: column;
     padding: 0 1.25rem;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-top: 5px solid var(--amber);
+    border-radius: 1rem;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+
+  :global(.grid > article:nth-child(4n + 2)) {
+    border-top-color: var(--green);
+  }
+
+  :global(.grid > article:nth-child(4n + 3)) {
+    border-top-color: var(--red);
+  }
+
+  :global(.grid > article:nth-child(4n)) {
+    border-top-color: #ea6b8e;
+  }
+
+  article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgb(11 16 32 / 14%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    article {
+      transition: none;
+    }
   }
 
   ul {

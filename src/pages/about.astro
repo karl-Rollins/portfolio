@@ -39,43 +39,46 @@ const skills = [
 <BaseLayout
   title="About"
   description="About NGANGSI Karl Alaindo, a Full Stack Developer in Yaoundé."
+  heading="About me"
+  lead="I'm Karl, a full stack developer based in Yaoundé, Cameroon."
 >
-  <h1>About me</h1>
-  <p>
-    I'm Karl, a full stack developer based in Yaoundé, Cameroon. I like building
-    things that work properly, from the page you click on to the database behind
-    it.
-  </p>
-  <p>
-    I learn a lot by helping others and solving problems. When my batch was
-    stuck on React and everyone was having a hard time, I organised catch-up
-    classes for all of us.
+  <p class="intro">
+    I like building things that work properly, from the page you click on to the
+    database behind it. I learn a lot by helping others and solving problems.
+    When my batch was stuck on React and everyone was having a hard time, I
+    organised catch-up classes for all of us.
   </p>
 
   <h2>Experience</h2>
-  {experience.map(({ role, place, when, details }) => (
-    <section>
-      <h3>
-        {role}, {place}
-      </h3>
-      <p class="meta">{when}</p>
-      <p>{details}</p>
-    </section>
-  ))}
-
-  <h2>Education</h2>
-  <h3>Bachelor's in Software Engineering, ICT University</h3>
-  <p class="meta">October 2021 - December 2025</p>
+  <ol class="timeline">
+    {experience.map(({ role, place, when, details }) => (
+      <li>
+        <h3>
+          {role}, {place}
+        </h3>
+        <p class="meta">{when}</p>
+        <p>{details}</p>
+      </li>
+    ))}
+    <li>
+      <h3>Bachelor's in Software Engineering, ICT University</h3>
+      <p class="meta">October 2021 - December 2025</p>
+    </li>
+  </ol>
 
   <h2>Skills</h2>
-  <dl>
+  <div class="tiles">
     {skills.map(({ group, items }) => (
-      <>
-        <dt>{group}</dt>
-        <dd>{items}</dd>
-      </>
+      <section>
+        <h3>{group}</h3>
+        <ul>
+          {items.split(", ").map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
     ))}
-  </dl>
+  </div>
 
   <h2>Beyond code</h2>
   <ul>
@@ -84,22 +87,75 @@ const skills = [
     <li>Trained in IoT and in leadership (OMLA Champions Programme).</li>
     <li>I speak English and French.</li>
   </ul>
-  <p>
-    <a href="/contact">Get in touch</a>
-  </p>
 </BaseLayout>
 
 <style>
+  .intro {
+    max-width: 42rem;
+    font-size: 1.2rem;
+  }
+
+  h2 {
+    margin-top: 3rem;
+    font-size: 1.9rem;
+  }
+
+  .timeline {
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 1.5rem 2rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: -0.55rem;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--amber);
+    border-radius: 0.3rem;
+    background: var(--bg);
+  }
+
+  h3 {
+    margin: 0;
+  }
+
   .meta {
-    margin-top: -0.75rem;
+    margin: 0.25rem 0;
     color: var(--muted);
   }
 
-  dt {
-    font-weight: 700;
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 1rem;
   }
 
-  dd {
-    margin: 0 0 0.75rem;
+  .tiles section {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+
+  .tiles ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tiles li {
+    padding: 0.15rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
   }
 </style>

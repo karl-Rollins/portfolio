@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const services = [
+  {
+    name: "Web application development",
+    text: "Responsive web apps built with React on the front and Node.js behind.",
+  },
+  {
+    name: "API development",
+    text: "REST APIs with Express and PostgreSQL, with validation and documentation.",
+  },
+  {
+    name: "Developer training",
+    text: "Beginner lessons in Git, GitHub, Bash, HTML, CSS and JavaScript.",
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Services offered by NGANGSI Karl Alaindo."
+  heading="Services"
+  lead="How I can help you or your team."
+>
+  <ul>
+    {services.map(({ name, text }) => (
+      <li>
+        <h2>{name}</h2>
+        <p>{text}</p>
+        <a href="/contact">Ask about this</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.5rem 1.5rem;
+    border-radius: 1rem;
+    background: var(--brand);
+    color: #cdd3e3;
+  }
+
+  h2 {
+    color: #fff;
+    font-size: 1.5rem;
+  }
+
+  a {
+    margin-top: auto;
+    color: var(--amber);
+    font-weight: 650;
+  }
+</style>

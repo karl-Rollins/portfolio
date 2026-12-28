@@ -11,8 +11,9 @@ const achievements = (await getCollection("achievements")).sort(
 <BaseLayout
   title="Achievements"
   description="Achievements of NGANGSI Karl Alaindo."
+  heading="Achievements"
+  lead="Awards, hackathons and certificates, newest first."
 >
-  <h1>Achievements</h1>
   <div class="list">
     {achievements.map((item) => (
       <AchievementCard achievement={item} />
