@@ -1,8 +1,105 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const experience = [
+  {
+    role: "Full stack developer in training",
+    place: "Rebase Code Camp",
+    when: "March 2026 - present",
+    details:
+      "I build web apps and APIs, work in team projects, and have taught a batch of new developers bash scripting, Git and GitHub, HTML, CSS and JavaScript.",
+  },
+  {
+    role: "Open source contributor",
+    place: "PULA",
+    when: "November 2026 - present",
+    details:
+      "I started at the WikiIndaba Hackathon and have had work merged on both the frontend and backend, including a reporting page and a yearly wrap job.",
+  },
+  {
+    role: "Intern",
+    place: "DIGITAL X-CODE",
+    when: "June 2023 - February 2024",
+    details:
+      "I learned PHP and Flutter while working alongside senior developers.",
+  },
+];
+
+const skills = [
+  {
+    group: "Languages",
+    items: "JavaScript, TypeScript, Python, PHP, C++, Java",
+  },
+  { group: "Frontend", items: "React, HTML, CSS" },
+  { group: "Backend", items: "Node.js, Express, PostgreSQL, MySQL" },
+  { group: "Tools", items: "Git, GitHub, GitLab, Docker, Bash, OpenAPI" },
+];
 ---
 
-<BaseLayout title="About" description="About NGANGSI Karl Alaindo.">
-  <h1>About</h1>
-  <p>Coming soon.</p>
+<BaseLayout
+  title="About"
+  description="About NGANGSI Karl Alaindo, a Full Stack Developer in Yaoundé."
+>
+  <h1>About me</h1>
+  <p>
+    I'm Karl, a full stack developer based in Yaoundé, Cameroon. I like building
+    things that work properly, from the page you click on to the database behind
+    it.
+  </p>
+  <p>
+    I learn a lot by helping others and solving problems. When my batch was
+    stuck on React and everyone was having a hard time, I organised catch-up
+    classes for all of us.
+  </p>
+
+  <h2>Experience</h2>
+  {experience.map(({ role, place, when, details }) => (
+    <section>
+      <h3>
+        {role}, {place}
+      </h3>
+      <p class="meta">{when}</p>
+      <p>{details}</p>
+    </section>
+  ))}
+
+  <h2>Education</h2>
+  <h3>Bachelor's in Software Engineering, ICT University</h3>
+  <p class="meta">October 2021 - December 2025</p>
+
+  <h2>Skills</h2>
+  <dl>
+    {skills.map(({ group, items }) => (
+      <>
+        <dt>{group}</dt>
+        <dd>{items}</dd>
+      </>
+    ))}
+  </dl>
+
+  <h2>Beyond code</h2>
+  <ul>
+    <li>Exhibited for TECH CHANTIER at CITS, presenting TCPoS to visitors.</li>
+    <li>Was part of YOLETO, a youth education NGO.</li>
+    <li>Trained in IoT and in leadership (OMLA Champions Programme).</li>
+    <li>I speak English and French.</li>
+  </ul>
+  <p>
+    <a href="/contact">Get in touch</a>
+  </p>
 </BaseLayout>
+
+<style>
+  .meta {
+    margin-top: -0.75rem;
+    color: var(--muted);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0 0 0.75rem;
+  }
+</style>
