@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  achievement: CollectionEntry<"achievements">;
+}
+
+const { achievement } = Astro.props;
+const { title, issuer, date, link, image, pdf } = achievement.data;
+const { Content } = await render(achievement);
+const when = date.toLocaleDateString("en-GB", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<article>
+  <h2>{title}</h2>
+  <p class="meta">
+    {issuer} · {when}
+  </p>
+  <Content />
+  {image && <Image src={image} alt={`Proof of ${title}`} width={800} />}
+  <p class="links">
+    {link && <a href={link}>See the work</a>}
+    {pdf && <a href={pdf}>Certificate (PDF)</a>}
+  </p>
+</article>
+
+<style>
+  article {
+    padding: 0 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+
+  .meta {
+    color: var(--muted);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+  }
+</style>
