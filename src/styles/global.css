@@ -1,18 +1,33 @@
 :root {
-  --bg: #ffffff;
-  --text: #1a1d23;
-  --muted: #5a6270;
-  --accent: #0b5fff;
-  --border: #e3e6ea;
+  --brand: #0b1020;
+  --amber: #f4a72c;
+  --green: #1f9d63;
+  --red: #d23b45;
+
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #151a26;
+  --muted: #5a6172;
+  --accent: #2746a8;
+  --border: #dfe3ec;
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101216;
-    --text: #e8eaed;
-    --muted: #a3aab6;
-    --accent: #7aa7ff;
-    --border: #2a2f37;
+    --bg: #070a12;
+    --surface: #101523;
+    --text: #e9ecf4;
+    --muted: #a3abbd;
+    --accent: #f4a72c;
+    --border: #252c3f;
+  }
+}
+
+/* Smooth cross-fade between pages in browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 
@@ -27,20 +42,46 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: "Figtree Variable", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
 }
 
 a {
   color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
 }
 
 .container {
-  width: min(100% - 2rem, 60rem);
+  width: min(100% - 2.5rem, 66rem);
   margin-inline: auto;
 }
 
 main {
   flex: 1;
-  padding-block: 3rem;
+}
+
+main > .container {
+  padding-block: 3rem 4rem;
+}
+
+article {
+  background: var(--surface);
 }
