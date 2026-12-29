@@ -2,17 +2,39 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const hobbies = [
-  { name: "Forex trading", note: "I trade the forex market." },
-  { name: "Chess", note: "I play chess." },
-  { name: "Basketball", note: "I play basketball." },
+  {
+    name: "Forex trading",
+    note: "I trade the forex market.",
+    color: "#1f9d63",
+    path: "M5 4v3m0 8v5M3 7h4v8H3zM12 2v4m0 7v5m-2-12h4v7h-4zM19 6v3m0 8v4m-2-12h4v8h-4z",
+  },
+  {
+    name: "Chess",
+    note: "I play chess.",
+    color: "#f4a72c",
+    path: "M5 21h14M7 18h10c0-5-1-6 1-9-1-4-5-6-9-5L7 2v4l-4 6 2 2 5-3c1 3-3 4-3 7",
+  },
+  {
+    name: "Basketball",
+    note: "I play basketball.",
+    color: "#d23b45",
+    path: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3v18M5.6 5.6c4 3 4 9.8 0 12.8M18.4 5.6c-4 3-4 9.8 0 12.8",
+  },
 ];
 ---
 
-<BaseLayout title="Hobbies" description="Hobbies of NGANGSI Karl Alaindo.">
-  <h1>Hobbies</h1>
-  <ul class="grid">
-    {hobbies.map(({ name, note }) => (
+<BaseLayout
+  title="Hobbies"
+  description="Hobbies of NGANGSI Karl Alaindo."
+  heading="Hobbies"
+  lead="What I enjoy when I'm not writing code."
+>
+  <ul>
+    {hobbies.map(({ name, note, color, path }) => (
       <li>
+        <svg viewBox="0 0 24 24" stroke={color} aria-hidden="true">
+          <path d={path} />
+        </svg>
         <h2>{name}</h2>
         <p>{note}</p>
       </li>
@@ -21,17 +43,27 @@ const hobbies = [
 </BaseLayout>
 
 <style>
-  .grid {
+  ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1.25rem;
     padding: 0;
     list-style: none;
   }
 
   li {
-    padding: 0 1.25rem;
+    padding: 2rem 1.5rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+
+  svg {
+    width: 4rem;
+    height: 4rem;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>

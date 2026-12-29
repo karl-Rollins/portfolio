@@ -1,24 +1,79 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const channels = [
+  {
+    name: "Email",
+    value: "karlrollins25@gmail.com",
+    href: "mailto:karlrollins25@gmail.com",
+  },
+  {
+    name: "GitHub",
+    value: "karl-Rollins",
+    href: "https://github.com/karl-Rollins",
+  },
+  {
+    name: "LinkedIn",
+    value: "NGANGSI Karl",
+    href: "https://www.linkedin.com/in/ngangsi-karl-825828248/",
+  },
+  {
+    name: "WhatsApp",
+    value: "+237 6 71 19 16 25",
+    href: "https://wa.me/237671191625?text=Hello%20Karl%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.",
+  },
+];
 ---
 
-<BaseLayout title="Contact" description="Contact NGANGSI Karl Alaindo.">
-  <h1>Contact</h1>
-  <p>I'm open to full stack developer opportunities.</p>
+<BaseLayout
+  title="Contact"
+  description="Contact NGANGSI Karl Alaindo."
+  heading="Let's talk"
+  lead="I'm open to full stack developer opportunities."
+>
   <ul>
-    <li>
-      Email:
-      <a href="mailto:karlrollins25@gmail.com">karlrollins25@gmail.com</a>
-    </li>
-    <li>
-      GitHub: <a href="https://github.com/karl-Rollins">karl-Rollins</a>
-    </li>
-    <li>
-      LinkedIn:
-      <a href="https://www.linkedin.com/in/ngangsi-karl-825828248/">
-        NGANGSI Karl
-      </a>
-    </li>
-    <li>Tel: +237 671 19 16 25</li>
+    {channels.map(({ name, value, href }) => (
+      <li>
+        <a href={href}>
+          <strong>{name}</strong>
+          <span>{value}</span>
+        </a>
+      </li>
+    ))}
   </ul>
 </BaseLayout>
+
+<style>
+  ul {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    border-color: var(--amber);
+  }
+
+  strong {
+    font-family: var(--display);
+    font-size: 1.35rem;
+  }
+
+  span {
+    color: var(--accent);
+  }
+</style>

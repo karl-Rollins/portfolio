@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 
 interface Props {
@@ -6,11 +7,20 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, stack, repo, live, docs } = project.data;
+const { title, stack, repo, live, docs, image } = project.data;
 const { Content } = await render(project);
 ---
 
 <article>
+  {image && (
+    <Image
+      class="shot"
+      src={image}
+      alt={`Screenshot of ${title}`}
+      widths={[400, 800, 1200]}
+      sizes="(min-width: 56rem) 33rem, 100vw"
+    />
+  )}
   <h2>{title}</h2>
   <Content />
   <ul aria-label="Tech stack">
@@ -26,12 +36,48 @@ const { Content } = await render(project);
 </article>
 
 <style>
+  .shot {
+    width: calc(100% + 2.5rem);
+    max-width: none;
+    height: auto;
+    margin-inline: -1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
   article {
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     padding: 0 1.25rem;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-top: 5px solid var(--amber);
+    border-radius: 1rem;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+
+  :global(.grid > article:nth-child(4n + 2)) {
+    border-top-color: var(--green);
+  }
+
+  :global(.grid > article:nth-child(4n + 3)) {
+    border-top-color: var(--red);
+  }
+
+  :global(.grid > article:nth-child(4n)) {
+    border-top-color: #ea6b8e;
+  }
+
+  article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgb(11 16 32 / 14%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    article {
+      transition: none;
+    }
   }
 
   ul {

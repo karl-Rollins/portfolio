@@ -1,0 +1,183 @@
+/* Theme layer: loaded after global.css, so these values win */
+:root {
+  color-scheme: dark;
+  --brand: #0b101e;
+  --bg: #0e1424;
+  --surface: #141b2e;
+  --text: #eef1f8;
+  --muted: #a2adc2;
+  --accent: #4fd8d0;
+  --amber: #4fd8d0;
+  --border: #26304a;
+  --button: #2f61e0;
+}
+
+/* Fixed, see-through header */
+body header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: rgb(11 16 30 / 82%);
+  backdrop-filter: blur(12px);
+}
+
+/* Cards */
+body
+  main
+  :is(
+    article,
+    .tiles > section,
+    li:has(> svg),
+    li:has(> a[href="/contact"]),
+    li > a:has(> strong)
+  ) {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+body
+  main
+  :is(
+    article,
+    .tiles > section,
+    li:has(> svg),
+    li:has(> a[href="/contact"]),
+    li > a:has(> strong)
+  ):hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 1rem 2.5rem rgb(79 216 208 / 14%);
+}
+
+body
+  main
+  :is(
+    article,
+    li:has(> svg),
+    li:has(> a[href="/contact"]),
+    li > a:has(> strong)
+  )
+  :is(h2, strong) {
+  transition: color 0.25s;
+}
+
+body
+  main
+  :is(
+    article,
+    li:has(> svg),
+    li:has(> a[href="/contact"]),
+    li > a:has(> strong)
+  ):hover
+  :is(h2, strong) {
+  color: var(--accent);
+}
+
+/* Icons in tinted squares */
+body main li:has(> a[href="/contact"])::before,
+body main li > a:has(> strong)::before {
+  content: "";
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-block: 0.75rem 0.5rem;
+  border-radius: 0.7rem;
+  background: var(--accent);
+  /* the icon is cut out of a square of colour */
+  mask:
+    var(--icon) center / 1.6rem no-repeat,
+    linear-gradient(rgb(0 0 0 / 14%) 0 0);
+}
+
+body main li:has(> a[href="/contact"]) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v11H3zM8 20h8M12 16v4'/%3E%3C/svg%3E");
+}
+body main li:has(> a[href="/contact"]):nth-child(3n + 2) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8l-4 4 4 4M15 8l4 4-4 4'/%3E%3C/svg%3E");
+}
+body main li:has(> a[href="/contact"]):nth-child(3n) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E");
+}
+body main a[href^="mailto:"] {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 7l9 7 9-7'/%3E%3C/svg%3E");
+}
+body main a[href*="github.com"]:has(> strong) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8l-4 4 4 4M15 8l4 4-4 4'/%3E%3C/svg%3E");
+}
+body main a[href*="linkedin.com"]:has(> strong) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h16v11H4zM9 8V5h6v3M4 13h16'/%3E%3C/svg%3E");
+}
+body main a[href*="wa.me"] {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z'/%3E%3C/svg%3E");
+}
+
+body main li > svg {
+  box-sizing: content-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 6%);
+}
+
+/* Links and buttons */
+body main a {
+  transition: color 0.2s;
+}
+
+body .hero .actions a {
+  border-color: var(--border);
+  background: transparent;
+  color: #fff;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+body .hero .actions a.primary {
+  border-color: var(--button);
+  background: var(--button);
+}
+
+body .hero .actions a:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+/* Motion, only for visitors who have not asked for less */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body
+      main
+      :is(
+        article,
+        .tiles > section,
+        li:has(> svg),
+        li:has(> a[href="/contact"]),
+        li > a:has(> strong)
+      ) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body main * {
+    transition: none !important;
+  }
+}

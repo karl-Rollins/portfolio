@@ -1,14 +1,95 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const achievements = (await getCollection("achievements"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const when = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 ---
 
 <BaseLayout
   title="Home"
   description="Portfolio of NGANGSI Karl Alaindo, a Full Stack Developer in Yaoundé."
+  wide
 >
-  <h1>NGANGSI Karl Alaindo</h1>
-  <p>Full Stack Developer based in Yaoundé, Cameroon.</p>
-  <p>
-    <a href="/projects">See my projects</a>
-  </p>
+  <Hero />
+
+  <div class="container columns">
+    <section>
+      <h2>Selected projects</h2>
+      <ul>
+        {projects.map(({ data }) => (
+          <li>
+            <a class="title" href={data.live ?? data.repo}>
+              {data.title}
+            </a>
+            <span>{data.stack.join(", ")}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/projects">All projects</a>
+    </section>
+
+    <section>
+      <h2>Latest achievements</h2>
+      <ul>
+        {achievements.map(({ data }) => (
+          <li>
+            <strong class="title">{data.title}</strong>
+            <span>
+              {data.issuer}, {when(data.date)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <a href="/achievements">All achievements</a>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 2rem 4rem;
+    padding-block: 3rem 4rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .title {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 650;
+  }
+
+  span {
+    color: var(--muted);
+  }
+</style>

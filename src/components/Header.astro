@@ -2,6 +2,7 @@
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/achievements", label: "Achievements" },
   { href: "/hobbies", label: "Hobbies" },
@@ -12,7 +13,17 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 <header>
   <nav class="container" aria-label="Main">
-    <ul>
+    <a class="logo" href="/">
+      Karl Alaindo
+    </a>
+
+    <button type="button" popovertarget="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"></path>
+      </svg>
+    </button>
+
+    <ul id="menu" popover>
       {links.map(({ href, label }) => (
         <li>
           <a href={href} aria-current={current === href ? "page" : undefined}>
@@ -26,26 +37,111 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 <style>
   header {
-    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--brand);
   }
 
-  ul {
+  nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    padding: 0;
-    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 4rem;
   }
 
   a {
-    display: inline-block;
-    padding-block: 0.5rem;
-    color: var(--muted);
+    color: #cdd3e3;
     text-decoration: none;
   }
 
-  a:hover,
-  a[aria-current="page"] {
-    color: var(--accent);
+  .logo {
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid #333b55;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Phones: the list is a panel that drops below the header */
+  ul {
+    position: fixed;
+    inset: 4rem 1rem auto;
+    width: auto;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px solid #2a3149;
+    border-radius: 1rem;
+    background: #121830;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 45%);
+    list-style: none;
+  }
+
+  ul a {
+    display: block;
+    padding: 0.8rem 1rem;
+    border-radius: 0.6rem;
+    font-size: 1.125rem;
+  }
+
+  ul a:hover,
+  ul a[aria-current="page"] {
+    background: #1d2545;
+    color: var(--amber);
+  }
+
+  /* Wider screens: a normal row, no button */
+  @media (min-width: 56rem) {
+    button {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      gap: 0.25rem;
+      position: static;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    ul a {
+      padding: 0.4rem 0.8rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ul:popover-open {
+      animation: drop 0.2s ease-out;
+    }
+
+    @keyframes drop {
+      from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+      }
+    }
   }
 </style>

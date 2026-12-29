@@ -8,8 +8,12 @@ const projects = (await getCollection("projects")).sort(
 );
 ---
 
-<BaseLayout title="Projects" description="Projects of NGANGSI Karl Alaindo.">
-  <h1>Projects</h1>
+<BaseLayout
+  title="Projects"
+  description="Projects of NGANGSI Karl Alaindo."
+  heading="Projects"
+  lead="Things I have built, on my own and with a team."
+>
   <div class="grid">
     {projects.map((project) => (
       <ProjectCard project={project} />
@@ -20,7 +24,7 @@ const projects = (await getCollection("projects")).sort(
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
     gap: 1rem;
   }
 </style>
